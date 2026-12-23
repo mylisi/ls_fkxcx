@@ -1,0 +1,25 @@
+# WeChat Mini Program private config
+project.private.config.json
+**/project.private.config.json
+
+# Secrets / local environment
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+
+# Dependencies / build output
+node_modules/
+miniprogram_npm/
+dist/
+build/
+
+# Logs / OS / editor
+*.log
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp

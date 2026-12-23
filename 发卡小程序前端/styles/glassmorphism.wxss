@@ -1,0 +1,159 @@
+page {
+  --glass-bg-color: #f2f2f7;
+  --glass-card-bg: transparent;
+  --glass-border: rgba(0, 0, 0, 0.06);
+  --glass-shadow: rgba(0, 0, 0, 0.06);
+  --glass-text-color: #1d1d1f;
+  --glass-text-light: #8e8e93;
+  --glass-primary-color: #0071e3;
+  --glass-primary-light: #3399ff;
+  --glass-primary-dark: #0058b0;
+  --glass-gradient-start: #e5e5ea;
+  --glass-gradient-end: #d1d1d6;
+  --glass-danger: #ff3b30;
+  --glass-success: #34c759;
+  --glass-warning: #ff9500;
+  --glass-info: #0071e3;
+  --glass-fade-start: rgba(242, 242, 247, 0);
+  --glass-fade-end: rgba(242, 242, 247, 0.94);
+  background-color: var(--glass-bg-color);
+  background-image: linear-gradient(135deg, #f2f2f7 0%, #ffffff 100%);
+}
+
+.glass-container {
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding: 20rpx;
+  background-attachment: fixed;
+}
+
+.glass-box {
+  border-radius: 16rpx;
+  box-shadow: 0 8rpx 32rpx 0 var(--glass-shadow);
+  backdrop-filter: blur(10rpx);
+  -webkit-backdrop-filter: blur(10rpx);
+  border: 1px solid var(--glass-border);
+  padding: 20rpx;
+  margin: 20rpx 0;
+}
+
+.glass-card {
+  border-radius: 16rpx;
+  box-shadow: 0 8rpx 32rpx 0 var(--glass-shadow);
+  backdrop-filter: blur(10rpx);
+  -webkit-backdrop-filter: blur(10rpx);
+  border: 1px solid var(--glass-border);
+  padding: 30rpx;
+  margin: 30rpx 0;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.glass-card:active {
+  transform: translateY(2rpx);
+  box-shadow: 0 4rpx 16rpx 0 var(--glass-shadow);
+}
+
+.glass-button {
+  border-radius: 16rpx;
+  box-shadow: 0 8rpx 32rpx 0 var(--glass-shadow);
+  backdrop-filter: blur(5rpx);
+  -webkit-backdrop-filter: blur(5rpx);
+  border: 1px solid var(--glass-border);
+  padding: 20rpx 30rpx;
+  margin: 20rpx 0;
+  text-align: center;
+  color: var(--glass-text-color);
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.glass-button:active {
+  transform: translateY(2rpx);
+  box-shadow: 0 4rpx 16rpx 0 var(--glass-shadow);
+}
+
+.glass-button-primary {
+  background: linear-gradient(135deg, var(--glass-primary-color), var(--glass-primary-light));
+  color: white;
+  border: none;
+  font-size: 30rpx;
+  padding: 20rpx 30rpx;
+}
+
+.glass-input {
+  background: rgba(0, 0, 0, 0.03);
+  border-radius: 16rpx;
+  box-shadow: 0 4rpx 16rpx 0 rgba(0, 0, 0, 0.05);
+  backdrop-filter: blur(5rpx);
+  -webkit-backdrop-filter: blur(5rpx);
+  border: 1px solid var(--glass-border);
+  padding: 30rpx 40rpx;
+  margin: 30rpx 0;
+  color: var(--glass-text-color);
+  font-size: 32rpx;
+}
+
+.glass-title {
+  color: var(--glass-text-color);
+  font-size: 32rpx;
+  font-weight: 600;
+  margin-bottom: 20rpx;
+  text-align: center;
+}
+
+.glass-text {
+  color: var(--glass-text-color);
+  font-size: 28rpx;
+  line-height: 1.6;
+}
+
+.glass-divider {
+  height: 1px;
+  background-color: var(--glass-border);
+  margin: 20rpx 0;
+}
+
+.glass-progress-container {
+  background: rgba(0, 0, 0, 0.04);
+  border-radius: 10rpx;
+  overflow: hidden;
+  height: 20rpx;
+  margin: 20rpx 0;
+  box-shadow: inset 0 2rpx 4rpx rgba(0, 0, 0, 0.06);
+}
+
+.glass-progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, var(--glass-primary-color), var(--glass-primary-light));
+  border-radius: 10rpx;
+  transition: width 0.3s ease;
+}
+
+.glass-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 60rpx;
+  height: 60rpx;
+  border-radius: 50%;
+  backdrop-filter: blur(5rpx);
+  -webkit-backdrop-filter: blur(5rpx);
+  border: 1px solid var(--glass-border);
+}
+
+.glass-avatar {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 50%;
+  border: 2px solid rgba(0, 0, 0, 0.06);
+  box-shadow: 0 8rpx 32rpx 0 var(--glass-shadow);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.glass-fade-in {
+  animation: fadeIn 0.5s ease forwards;
+}

@@ -1,0 +1,41 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/detail/detail",
+    "pages/record/record",
+    "pages/featured/featured"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#ffffff",
+    "navigationBarTextStyle": "black"
+  },
+  "tabBar": {
+    "custom": false,
+    "color": "#8e8e93",
+    "selectedColor": "#0071e3",
+    "borderStyle": "white",
+    "backgroundColor": "#ffffff",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "发卡",
+        "iconPath": "images/km.png",
+        "selectedIconPath": "images/kmdj.png"
+      },
+      {
+        "pagePath": "pages/record/record",
+        "text": "记录",
+        "iconPath": "images/jl.png",
+        "selectedIconPath": "images/jldj.png"
+      },
+      {
+        "pagePath": "pages/featured/featured",
+        "text": "精品",
+        "iconPath": "images/jp.png",
+        "selectedIconPath": "images/jpdj.png"
+      }
+    ]
+  },
+  "navigateToMiniProgramAppIdList": [],
+  "sitemapLocation": "sitemap.json"
+}

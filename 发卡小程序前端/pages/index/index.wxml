@@ -1,0 +1,34 @@
+<view class="glass-container">
+  <view class="glass-box glass-fade-in">
+    <view class="search-container">
+      <view class="search-icon">🔍</view>
+      <input class="glass-input search-input" placeholder="搜索分类..." bindinput="onSearchInput" value="{{searchKeyword}}" />
+      <view wx:if="{{searchKeyword}}" class="search-clear" bindtap="onSearchClear">✕</view>
+    </view>
+    
+    <view class="product-grid">
+      <block wx:for="{{classArray}}" wx:key="cid" wx:for-index="idx">
+        <view class="product-card" 
+              bindtap="onProductTap" 
+              data-index="{{idx}}" 
+              data-cid="{{item.cid}}"
+              data-name="{{item.name}}"
+              hover-class="product-card-hover">
+          <view class="product-image" catchtap="onProductTap" data-index="{{idx}}">
+            <image src="{{item.image || '../../images/km.png'}}" mode="aspectFill" lazy-load="true"></image>
+          </view>
+          <view class="product-info" catchtap="onProductTap" data-index="{{idx}}">
+            <view class="product-name">{{item.name}}</view>
+            <view class="product-desc">{{item.video_times == 0 ? '直接领取' : '观看视频领取'}}</view>
+          </view>
+        </view>
+        
+        <block wx:if="{{(idx + 1) % 4 === 0}}">
+          <view class="ad-card">
+            <ad-custom unit-id="{{adUnitId}}" bindload="adLoad" binderror="adError" bindclose="adClose"></ad-custom>
+          </view>
+        </block>
+      </block>
+    </view>
+  </view>
+</view>

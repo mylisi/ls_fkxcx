@@ -1,0 +1,60 @@
+<view class="glass-container">
+  <!-- 顶部广告：放在 glass-box 外部，避免原生广告组件与毛玻璃层重叠 -->
+  <view class="ad-container">
+    <ad-custom unit-id="{{adUnitId}}" bindload="adLoad" binderror="adError" bindclose="adClose"></ad-custom>
+  </view>
+
+  <view class="glass-box glass-fade-in">
+    <!-- 卡密卡片：领取成功后常驻展示，避免一次性弹窗关闭后无法回看 -->
+    <view class="card-key-section" wx:if="{{cardKey}}">
+      <view class="card-key-header">
+        <text class="card-key-label">你的卡密</text>
+        <button class="copy-btn card-key-copy {{cardKeyCopied ? 'copied' : ''}}" bindtap="copyCardKey" size="mini">{{cardKeyCopied ? '已复制' : '复制卡密'}}</button>
+      </view>
+      <view class="card-key-value" bindtap="copyCardKey">{{cardKey}}</view>
+      <view class="card-key-tip">点击卡密或按钮即可复制</view>
+    </view>
+
+    <view class="glass-divider"></view>
+
+    <view class="intro-section" wx:if="{{hasIntro}}">
+      <view class="section-title">
+        <text class="section-title-text">商品介绍</text>
+        <button class="copy-btn copy-icon-btn {{copied ? 'copied' : ''}}" bindtap="copyIntroduce" aria-label="复制商品介绍">
+          <view class="copy-icon"></view>
+        </button>
+      </view>
+      <view class="intro-content {{introLong && !introExpanded ? 'collapsed' : ''}}">
+        <rich-text nodes="{{introduce}}"></rich-text>
+      </view>
+      <view class="intro-toggle" wx:if="{{introLong}}" bindtap="toggleIntro">
+        <text>{{introExpanded ? '收起' : '展开全文'}}</text>
+        <text class="intro-toggle-icon {{introExpanded ? 'up' : ''}}"></text>
+      </view>
+    </view>
+    <view class="intro-empty" wx:else>
+      <text>暂无商品介绍</text>
+    </view>
+
+    <view class="glass-divider"></view>
+
+    <!-- 状态卡：文案与配色随领取状态切换 -->
+    <view class="status-card status-{{statusKey}}">
+      <view class="status-eyebrow">{{statusEyebrow}}</view>
+      <view class="status-value">{{statusValue}}</view>
+      <view class="status-desc">{{statusDesc}}</view>
+
+      <view class="progress-bar-container" wx:if="{{videoTimes > 0}}">
+        <view class="glass-progress-container">
+          <view class="glass-progress-bar" style="{{progressStyle}}"></view>
+        </view>
+        <view class="progress-text">{{watchedTimes}}/{{videoTimes}}</view>
+      </view>
+    </view>
+  </view>
+</view>
+
+<!-- 底部常驻操作栏：长介绍滚动时仍可领取 -->
+<view class="bottom-bar">
+  <button class="glass-button glass-button-primary bottom-cta" bindtap="handleReceive" disabled="{{received}}"><text class="cta-icon">🔑</text>{{ctaText}}</button>
+</view>

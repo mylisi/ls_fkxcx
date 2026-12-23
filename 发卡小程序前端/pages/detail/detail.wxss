@@ -1,0 +1,347 @@
+@import "../../styles/glassmorphism.wxss";
+
+/* 为底部固定操作栏留出空间，避免与 100vh 叠加产生多余空白 */
+.glass-container {
+  box-sizing: border-box;
+  padding-bottom: calc(160rpx + constant(safe-area-inset-bottom));
+  padding-bottom: calc(160rpx + env(safe-area-inset-bottom));
+}
+
+/* 状态卡：文案与配色随领取状态切换 */
+.status-card {
+  margin-top: 20rpx;
+  padding: 28rpx 32rpx;
+  border-radius: 16rpx;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 4rpx 20rpx 0 var(--glass-shadow);
+}
+
+.status-eyebrow {
+  font-size: 24rpx;
+  color: var(--glass-text-light);
+}
+
+.status-value {
+  margin-top: 8rpx;
+  font-size: 44rpx;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--glass-text-color);
+}
+
+.status-desc {
+  margin-top: 10rpx;
+  font-size: 24rpx;
+  color: var(--glass-text-light);
+}
+
+.status-card.status-progress .status-value {
+  color: var(--glass-warning);
+}
+
+.status-card.status-ready .status-value {
+  color: var(--glass-success);
+}
+
+.status-card.status-done .status-value {
+  color: var(--glass-success);
+}
+
+.status-card.status-direct .status-value {
+  color: var(--glass-primary-color);
+}
+
+.progress-bar-container {
+  margin-top: 24rpx;
+}
+
+.progress-text {
+  text-align: right;
+  margin-top: 10rpx;
+  font-size: 24rpx;
+  color: var(--glass-text-light);
+}
+
+/* 卡密卡片：领取成功后常驻展示 */
+.card-key-section {
+  margin-top: 20rpx;
+  padding: 28rpx 32rpx;
+  border-radius: 16rpx;
+  background: rgba(52, 199, 89, 0.08);
+  border: 1px solid rgba(52, 199, 89, 0.25);
+}
+
+.card-key-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.card-key-label {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: var(--glass-success);
+}
+
+.card-key-value {
+  margin-top: 20rpx;
+  padding: 24rpx;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px dashed rgba(52, 199, 89, 0.45);
+  border-radius: 12rpx;
+  font-size: 32rpx;
+  font-weight: 600;
+  color: var(--glass-text-color);
+  word-break: break-all;
+  line-height: 1.5;
+}
+
+.card-key-tip {
+  margin-top: 12rpx;
+  font-size: 22rpx;
+  color: var(--glass-text-light);
+}
+
+.intro-section {
+  padding: 30rpx 0;
+}
+
+.section-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.section-title-text {
+  flex: 1;
+  min-width: 0;
+  font-size: 30rpx;
+  font-weight: 600;
+  color: var(--glass-text-color);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.copy-btn {
+  flex-shrink: 0;
+  margin: 0;
+  height: 64rpx;
+  padding: 0 24rpx;
+  font-size: 26rpx;
+  background: rgba(0, 113, 227, 0.12);
+  color: var(--glass-primary-color);
+  border: 1px solid var(--glass-primary-color);
+  border-radius: 20rpx;
+  line-height: 62rpx;
+  text-align: center;
+  transition: all 0.2s ease;
+}
+
+.copy-btn.copied {
+  background: rgba(52, 199, 89, 0.15);
+  border-color: var(--glass-success);
+  color: var(--glass-success);
+}
+
+.copy-btn::after {
+  border: none;
+}
+
+/* 复制图标：CSS 绘制的双矩形，复制成功后随 .copied 变绿 */
+.copy-icon-btn {
+  width: 64rpx;
+  height: 64rpx;
+  padding: 0;
+  background: transparent;
+  border: none;
+  color: var(--glass-text-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 覆盖 .copy-btn.copied 的绿色背景，保持图标按钮始终无框 */
+.copy-icon-btn.copied {
+  background: transparent;
+  border-color: transparent;
+  color: var(--glass-text-color);
+}
+
+.copy-icon {
+  position: relative;
+  width: 40rpx;
+  height: 40rpx;
+}
+
+.copy-icon::before,
+.copy-icon::after {
+  content: "";
+  position: absolute;
+  width: 30rpx;
+  height: 30rpx;
+  box-sizing: border-box;
+  border: 4rpx solid currentColor;
+  border-radius: 6rpx;
+}
+
+.copy-icon::before {
+  top: 2rpx;
+  left: 2rpx;
+}
+
+/* 只画右边和下边，避免实色遮挡导致的不完整 */
+.copy-icon::after {
+  right: 2rpx;
+  bottom: 2rpx;
+  border-top-color: transparent;
+  border-left-color: transparent;
+}
+
+/* 复制成功后：双矩形隐藏，显示 CSS 绘制的对勾 */
+.copy-icon-btn.copied .copy-icon::before,
+.copy-icon-btn.copied .copy-icon::after {
+  border-color: transparent;
+}
+
+.copy-icon-btn.copied .copy-icon::after {
+  content: "";
+  right: 6rpx;
+  bottom: 14rpx;
+  width: 16rpx;
+  height: 28rpx;
+  border: none;
+  border-right: 4rpx solid currentColor;
+  border-bottom: 4rpx solid currentColor;
+  transform: rotate(45deg);
+  border-radius: 0;
+}
+
+.intro-content {
+  position: relative;
+  font-size: 28rpx;
+  line-height: 1.8;
+  color: var(--glass-text-color);
+  padding: 24rpx;
+  background: rgba(0, 0, 0, 0.03);
+  border: 1px solid var(--glass-border);
+  border-radius: 12rpx;
+  overflow: hidden;
+  transition: max-height 0.25s ease;
+}
+
+.intro-content.collapsed {
+  max-height: 320rpx;
+}
+
+.intro-content.collapsed::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 90rpx;
+  background: linear-gradient(180deg, var(--glass-fade-start) 0%, var(--glass-fade-end) 80%);
+  pointer-events: none;
+}
+
+.intro-toggle {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 88rpx;
+  font-size: 26rpx;
+  color: var(--glass-primary-color);
+}
+
+/* CSS 绘制的 chevron，替代字符 ﹀ */
+.intro-toggle-icon {
+  display: inline-block;
+  width: 14rpx;
+  height: 14rpx;
+  margin-left: 12rpx;
+  border-right: 3rpx solid currentColor;
+  border-bottom: 3rpx solid currentColor;
+  transform: rotate(45deg);
+  transition: transform 0.2s ease;
+}
+
+.intro-toggle-icon.up {
+  transform: rotate(225deg);
+}
+
+.intro-empty {
+  padding: 40rpx 20rpx;
+  margin-top: 10rpx;
+  text-align: center;
+  font-size: 26rpx;
+  color: var(--glass-text-light);
+  border: 1px dashed var(--glass-border);
+  border-radius: 12rpx;
+}
+
+.ad-container {
+  width: 100%;
+  margin: 10rpx 0 30rpx;
+  border-radius: 16rpx;
+  overflow: hidden;
+  background: var(--glass-card-bg);
+  border: 1px solid var(--glass-border);
+}
+
+/* 底部常驻操作栏：长介绍滚动时仍可领取 */
+.bottom-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 100;
+  padding: 8rpx 20rpx;
+  padding-bottom: calc(48rpx + constant(safe-area-inset-bottom));
+  padding-bottom: calc(48rpx + env(safe-area-inset-bottom));
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(20rpx);
+  -webkit-backdrop-filter: blur(20rpx);
+}
+
+.bottom-cta {
+  width: 50%;
+  height: 92rpx;
+  padding: 0;
+  margin: 0 auto;
+  line-height: 92rpx;
+  text-align: center;
+  font-size: 30rpx;
+  font-weight: 600;
+  background: linear-gradient(135deg, var(--glass-primary-color), var(--glass-primary-light));
+  box-shadow: 0 8rpx 28rpx rgba(0, 113, 227, 0.28);
+  border: none;
+  border-radius: 999rpx;
+  color: #fff;
+  animation: ctaPulse 2s ease-in-out infinite;
+}
+
+@keyframes ctaPulse {
+  0%, 100% { box-shadow: 0 8rpx 28rpx rgba(0, 113, 227, 0.28); }
+  50%      { box-shadow: 0 8rpx 40rpx rgba(0, 113, 227, 0.42); }
+}
+
+.cta-icon {
+  margin-right: 12rpx;
+  font-size: 28rpx;
+}
+
+.bottom-cta::after {
+  border: none;
+}
+
+.bottom-cta[disabled] {
+  opacity: 0.6;
+  background: linear-gradient(135deg, #a8b8c8, #c5d2de);
+  box-shadow: none;
+  border: none;
+  color: #fff;
+  animation: none;
+}
