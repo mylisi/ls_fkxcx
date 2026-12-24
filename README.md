@@ -5,6 +5,7 @@
 [![PHP](https://img.shields.io/badge/PHP-7.4%2B-blue.svg)](#环境要求)
 [![WeChat Mini Program](https://img.shields.io/badge/WeChat-Mini%20Program-07C160.svg)](#环境要求)
 [![License](https://img.shields.io/badge/License-MIT%20%2B%20Commons%20Clause-orange.svg)](#开源许可证)
+[![LINUX DO](https://img.shields.io/badge/LINUX%20DO-社区认可-2ea44f.svg)](https://linux.do)
 
 ---
 
@@ -26,6 +27,7 @@
 - [5. 贡献指南](#5-贡献指南)
 - [6. 开源许可证](#6-开源许可证)
 - [7. 联系方式](#7-联系方式)
+- [8. 友情链接](#8-友情链接)
 
 ---
 
@@ -253,3 +255,9 @@ fkxcx/
 
 - 项目仓库：<https://github.com/mylisi/ls_fkxcx>
 - 问题反馈：[GitHub Issues](https://github.com/mylisi/ls_fkxcx/issues)
+
+---
+
+## 8. 友情链接
+
+- [LINUX DO](https://linux.do)：本项目链接认可 LINUX DO 社区，感谢社区佬友的交流与反馈。
