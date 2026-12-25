@@ -1,0 +1,38 @@
+# Mirror this repo to Gitee: https://gitee.com/mylisi/ls_fkxcx
+# GitHub is the source of truth; direct edits on Gitee will be overwritten.
+# Requires the GITEE_TOKEN repository secret (a Gitee private token).
+name: Sync to Gitee
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sync-to-gitee
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Push main and tags to Gitee
+        env:
+          GITEE_USERNAME: mylisi
+          GITEE_TOKEN: ${{ secrets.GITEE_TOKEN }}
+        run: |
+          printf '#!/bin/sh\necho "$GITEE_TOKEN"\n' > /tmp/gitee-askpass.sh
+          chmod +x /tmp/gitee-askpass.sh
+          export GIT_ASKPASS=/tmp/gitee-askpass.sh
+          export GIT_TERMINAL_PROMPT=0
+          git push "https://${GITEE_USERNAME}@gitee.com/${GITEE_USERNAME}/ls_fkxcx.git" \
+            HEAD:refs/heads/main --force
+          git push "https://${GITEE_USERNAME}@gitee.com/${GITEE_USERNAME}/ls_fkxcx.git" \
+            --tags --force
