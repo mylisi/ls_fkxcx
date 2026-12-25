@@ -7,6 +7,8 @@
 [![License](https://img.shields.io/badge/License-MIT%20%2B%20Commons%20Clause-orange.svg)](#开源许可证)
 [![LINUX DO](https://img.shields.io/badge/LINUX%20DO-社区认可-2ea44f.svg)](https://linux.do)
 
+**Gitee 镜像**：[gitee.com/mylisi/ls_fkxcx](https://gitee.com/mylisi/ls_fkxcx)（与 GitHub 自动同步，国内访问更快）
+
 ---
 
 ## 目录
